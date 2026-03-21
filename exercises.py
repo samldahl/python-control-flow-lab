@@ -153,7 +153,20 @@ calculate_dog_years()
 # - Use logical operators (`AND`, `OR`, `NOT`) in your if statements to handle multiple conditions.
 
 def weather_advice():
-    # Your control flow logic goes here
+    cold_input = input("Is it cold? (yes/no): ").strip().lower()
+    raining_input = input("Is it raining? (yes/no): ").strip().lower()
+    
+    is_cold = cold_input in ("yes", "y")
+    is_raining = raining_input in ("yes", "y")
+    
+    if is_cold and is_raining:
+        print("Wear a waterproof coat.")
+    elif is_cold and not is_raining:
+        print("Wear a warm coat.")
+    elif not is_cold and is_raining:
+        print("Carry an umbrella.")
+    else:
+        print("Wear light clothing.")
 
 # Call the function
 weather_advice()
@@ -178,7 +191,61 @@ weather_advice()
 # - Ensure to validate input formats and handle unexpected inputs gracefully.
 
 def determine_season():
-    # Your control flow logic goes here
+    month = input("Enter the month of the year (Jan - Dec): ").strip()
+    day_input = input("Enter the day of the month: ").strip()
+    
+    try:
+        day = int(day_input)
+    except ValueError:
+        print("Invalid day. Please enter a number.")
+        return
+    
+    # Validate day range
+    if day < 1 or day > 31:
+        print("Invalid day. Please enter a day between 1 and 31.")
+        return
+    
+    # Determine season based on month and day
+    winter_months = ("Dec", "Jan", "Feb")
+    spring_months = ("Mar", "Apr", "May")
+    summer_months = ("Jun", "Jul", "Aug")
+    fall_months = ("Sep", "Oct", "Nov")
+    
+    if month in winter_months:
+        if month == "Dec" and day >= 21:
+            season = "Winter"
+        elif month in ("Jan", "Feb"):
+            season = "Winter"
+        elif month == "Mar" and day < 20:
+            season = "Winter"
+        else:
+            season = "Spring"
+    elif month in spring_months:
+        if month == "Mar" and day < 20:
+            season = "Winter"
+        elif month == "Jun" and day > 20:
+            season = "Summer"
+        else:
+            season = "Spring"
+    elif month in summer_months:
+        if month == "Jun" and day < 21:
+            season = "Spring"
+        elif month == "Sep" and day > 21:
+            season = "Fall"
+        else:
+            season = "Summer"
+    elif month in fall_months:
+        if month == "Sep" and day < 22:
+            season = "Summer"
+        elif month == "Dec" and day < 21:
+            season = "Fall"
+        else:
+            season = "Winter"
+    else:
+        print("Invalid month. Please enter a valid month (Jan - Dec).")
+        return
+    
+    print(f"{month} {day:02d} is in {season}.")
 
 # Call the function
 determine_season()
